@@ -7,4 +7,5 @@ namespace BayiStok.Api.Data;
 public class BayiStokDbContext(DbContextOptions<BayiStokDbContext> options) : DbContext(options)
 {
     public DbSet<Urun> Urunler => Set<Urun>();
+    public DbSet<Bayi> Bayiler => Set<Bayi>();
 }
