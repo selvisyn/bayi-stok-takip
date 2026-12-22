@@ -1,0 +1,6 @@
+@BayiStok.Api_HostAddress = http://localhost:5223
+
+GET {{BayiStok.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
