@@ -1,6 +1,29 @@
-@BayiStok.Api_HostAddress = http://localhost:5223
+@adres = http://localhost:5223
 
-GET {{BayiStok.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Bütün ürünleri listele
+GET {{adres}}/api/urunler
 
-###
+### Tek ürün getir
+GET {{adres}}/api/urunler/1
+
+### Yeni ürün ekle
+POST {{adres}}/api/urunler
+Content-Type: application/json
+
+{
+  "stokKodu": "KAM-001",
+  "ad": "Web Kamerası",
+  "birimFiyat": 1250.00,
+  "kritikStok": 5
+}
+
+### Ürün güncelle
+PUT {{adres}}/api/urunler/1
+Content-Type: application/json
+
+{
+  "stokKodu": "KLV-001",
+  "ad": "Kablosuz Klavye",
+  "birimFiyat": 799.90,
+  "kritikStok": 10
+}

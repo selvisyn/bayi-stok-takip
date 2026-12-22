@@ -2,22 +2,23 @@
 
 Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uygulaması. Amaç, bayi siparişlerini kaydetmek, sipariş verildikçe stoğu otomatik düşürmek ve siparişleri ERP sistemine aktarılabilecek biçimde sunmak.
 
-> **Durum: Geliştirme aşamasında.** Veritabanı ve API projesinin iskeleti hazır. Ürün, bayi ve sipariş işlemleri henüz eklenmedi.
+> **Durum: Geliştirme aşamasında.** Veritabanı ve ürün API'si hazır. Bayi ve sipariş işlemleri henüz eklenmedi.
 
 ## Teknolojiler
 
 - C# / .NET 10
 - ASP.NET Core Web API
 - SQL Server (LocalDB)
-- Entity Framework Core (planlanıyor)
+- Entity Framework Core
 - WPF (planlanıyor)
 
 ## Yol haritası
 
 - [x] Veritabanı tasarımı ve örnek kayıtlar
 - [x] ASP.NET Core Web API projesinin oluşturulması
-- [ ] Entity Framework Core ile veritabanı bağlantısı
-- [ ] Ürün ve bayi işlemleri (ekleme, listeleme, güncelleme)
+- [x] Entity Framework Core ile veritabanı bağlantısı
+- [x] Ürün işlemleri (ekleme, listeleme, güncelleme)
+- [ ] Bayi işlemleri (ekleme, listeleme, güncelleme)
 - [ ] Sipariş oluşturma ve stoğun otomatik düşmesi
 - [ ] Depo personeli için WPF masaüstü ekranı
 - [ ] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
@@ -50,7 +51,16 @@ Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme paketi) ve SQL Server
 
 1. Depoyu klonlayın.
 2. [`01-veritabani.sql`](veritaban%C4%B1/01-veritabani.sql) dosyasını `(localdb)\MSSQLLocalDB` sunucusunda bir kez çalıştırın.
-3. `BayiStok.Api.slnx` dosyasını Visual Studio ile açıp **https** profiliyle başlatın.
+3. `BayiStok.Api.slnx` dosyasını Visual Studio ile açıp **https** profiliyle başlatın. Tarayıcıda ürün listesi açılır.
+
+## API
+
+| İstek | Açıklama |
+|---|---|
+| `GET /api/urunler` | Ürünleri listeler |
+| `GET /api/urunler/{id}` | Tek ürünü getirir |
+| `POST /api/urunler` | Ürün ekler (stok 0 ile başlar) |
+| `PUT /api/urunler/{id}` | Ürün bilgilerini günceller, stoğu değiştirmez |
 
 ## Geliştiren
 
