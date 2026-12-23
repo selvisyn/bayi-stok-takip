@@ -2,7 +2,7 @@
 
 Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uygulaması. Amaç, bayi siparişlerini kaydetmek, sipariş verildikçe stoğu otomatik düşürmek ve siparişleri ERP sistemine aktarılabilecek biçimde sunmak.
 
-> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Siparişler ERP için CSV/JSON olarak dışa aktarılabiliyor. Masaüstü ekranı sırada.
+> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Siparişler ERP için CSV/JSON olarak dışa aktarılabiliyor. WPF masaüstü ekranının ilk sürümü eklendi.
 
 ## Teknolojiler
 
@@ -10,7 +10,7 @@ Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uyg
 - ASP.NET Core Web API
 - SQL Server (LocalDB)
 - Entity Framework Core
-- WPF (planlanıyor)
+- WPF
 
 ## Yol haritası
 
@@ -20,7 +20,8 @@ Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uyg
 - [x] Ürün işlemleri (ekleme, listeleme, güncelleme)
 - [x] Bayi işlemleri (ekleme, listeleme, güncelleme)
 - [x] Sipariş oluşturma ve stoğun otomatik düşmesi
-- [ ] Depo personeli için WPF masaüstü ekranı
+- [x] Depo personeli için WPF masaüstü ekranı (ürün listesi ve sipariş girişi)
+- [ ] Ekran görüntüleri
 - [x] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
 - [x] Stok girişi ve düşük stok raporu
 
@@ -47,11 +48,12 @@ erDiagram
 
 ## Çalıştırma
 
-Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme paketi) ve SQL Server LocalDB.
+Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme ile .NET masaüstü geliştirme paketleri) ve SQL Server LocalDB.
 
 1. Depoyu klonlayın.
 2. [`01-veritabani.sql`](veritaban%C4%B1/01-veritabani.sql) dosyasını `(localdb)\MSSQLLocalDB` sunucusunda bir kez çalıştırın.
 3. `BayiStok.Api.slnx` dosyasını Visual Studio ile açıp **https** profiliyle başlatın. Tarayıcıda ürün listesi açılır.
+4. Masaüstü ekranı için API çalışırken `BayiStok.Masaustu` projesini de başlatın. Ekran veritabanına doğrudan bağlanmaz, API'yi kullanır.
 
 ## API
 
