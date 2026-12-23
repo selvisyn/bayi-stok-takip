@@ -75,3 +75,18 @@ Content-Type: application/json
 
 ### Siparişleri listele
 GET {{adres}}/api/siparisler
+
+### Stok girişi: depoya 10 monitör geldi
+POST {{adres}}/api/urunler/3/stok-girisi
+Content-Type: application/json
+
+{
+  "miktar": 10,
+  "aciklama": "Tedarikçiden gelen mal"
+}
+
+### Düşük stok raporu
+GET {{adres}}/api/urunler/dusuk-stok
+
+### ERP aktarımı (JSON)
+GET {{adres}}/api/erp/siparisler

@@ -2,7 +2,7 @@
 
 Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uygulaması. Amaç, bayi siparişlerini kaydetmek, sipariş verildikçe stoğu otomatik düşürmek ve siparişleri ERP sistemine aktarılabilecek biçimde sunmak.
 
-> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Masaüstü ekranı ve ERP aktarımı sırada.
+> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Siparişler ERP için CSV/JSON olarak dışa aktarılabiliyor. Masaüstü ekranı sırada.
 
 ## Teknolojiler
 
@@ -21,8 +21,8 @@ Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uyg
 - [x] Bayi işlemleri (ekleme, listeleme, güncelleme)
 - [x] Sipariş oluşturma ve stoğun otomatik düşmesi
 - [ ] Depo personeli için WPF masaüstü ekranı
-- [ ] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
-- [ ] Düşük stok raporu
+- [x] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
+- [x] Stok girişi ve düşük stok raporu
 
 ## Veritabanı
 
@@ -61,6 +61,8 @@ Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme paketi) ve SQL Server
 | `GET /api/urunler/{id}` | Tek ürünü getirir |
 | `POST /api/urunler` | Ürün ekler (stok 0 ile başlar) |
 | `PUT /api/urunler/{id}` | Ürün bilgilerini günceller, stoğu değiştirmez |
+| `POST /api/urunler/{id}/stok-girisi` | Depoya gelen malı stoğa ekler |
+| `GET /api/urunler/dusuk-stok` | Kritik seviyeye inen ürünleri listeler |
 | `GET /api/bayiler` | Bayileri listeler |
 | `GET /api/bayiler/{id}` | Tek bayiyi getirir |
 | `POST /api/bayiler` | Bayi ekler |
@@ -68,6 +70,10 @@ Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme paketi) ve SQL Server
 | `GET /api/siparisler` | Siparişleri listeler |
 | `GET /api/siparisler/{id}` | Tek siparişi getirir |
 | `POST /api/siparisler` | Sipariş oluşturur, stoğu düşürür; stok yetersizse reddeder |
+| `GET /api/erp/siparisler` | Siparişleri ERP için JSON olarak verir |
+| `GET /api/erp/siparisler/csv` | Siparişleri CSV dosyası olarak indirir |
+
+ERP aktarımı örnek amaçlıdır; belirli bir ERP ürününe doğrudan bağlanmaz.
 
 ## Geliştiren
 

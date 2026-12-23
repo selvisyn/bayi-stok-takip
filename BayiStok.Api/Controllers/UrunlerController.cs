@@ -65,4 +65,43 @@ public class UrunlerController(BayiStokDbContext db) : ControllerBase
 
         return NoContent();
     }
+
+    // GET api/urunler/dusuk-stok : stoğu kritik seviyeye inen ürünleri listeler
+    [HttpGet("dusuk-stok")]
+    public async Task<ActionResult<List<Urun>>> DusukStok()
+    {
+        return await db.Urunler.AsNoTracking()
+            .Where(u => u.StokMiktari <= u.KritikStok)
+            .OrderBy(u => u.StokMiktari)
+            .ToListAsync();
+    }
+
+    // POST api/urunler/3/stok-girisi : depoya gelen malı stoğa ekler ve hareketini yazar
+    [HttpPost("{id:int}/stok-girisi")]
+    public async Task<ActionResult<Urun>> StokGirisi(int id, StokGirisiIstegi istek)
+    {
+        var urun = await db.Urunler.FindAsync(id);
+        if (urun is null)
+            return NotFound();
+
+        urun.StokMiktari += istek.Miktar;
+
+        db.StokHareketleri.Add(new StokHareketi
+        {
+            Urun = urun,
+            Miktar = istek.Miktar,
+            Aciklama = istek.Aciklama ?? "Stok girişi"
+        });
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("Stok aynı anda başka bir işlemle değişti. Lütfen yeniden deneyin.");
+        }
+
+        return urun;
+    }
 }
