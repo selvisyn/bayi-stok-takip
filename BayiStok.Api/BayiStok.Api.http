@@ -50,3 +50,28 @@ Content-Type: application/json
   "telefon": "0212 000 00 00",
   "eposta": "bilgi@example.com"
 }
+
+### Sipariş ver: 1 numaralı bayi, 3 klavye
+POST {{adres}}/api/siparisler
+Content-Type: application/json
+
+{
+  "bayiId": 1,
+  "kalemler": [
+    { "urunId": 1, "miktar": 3 }
+  ]
+}
+
+### Stoktan fazla sipariş (reddedilmeli): 100 monitör
+POST {{adres}}/api/siparisler
+Content-Type: application/json
+
+{
+  "bayiId": 1,
+  "kalemler": [
+    { "urunId": 3, "miktar": 100 }
+  ]
+}
+
+### Siparişleri listele
+GET {{adres}}/api/siparisler

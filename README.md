@@ -2,7 +2,7 @@
 
 Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uygulaması. Amaç, bayi siparişlerini kaydetmek, sipariş verildikçe stoğu otomatik düşürmek ve siparişleri ERP sistemine aktarılabilecek biçimde sunmak.
 
-> **Durum: Geliştirme aşamasında.** Veritabanı, ürün ve bayi API'leri hazır. Sipariş işlemleri henüz eklenmedi.
+> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Masaüstü ekranı ve ERP aktarımı sırada.
 
 ## Teknolojiler
 
@@ -19,7 +19,7 @@ Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uyg
 - [x] Entity Framework Core ile veritabanı bağlantısı
 - [x] Ürün işlemleri (ekleme, listeleme, güncelleme)
 - [x] Bayi işlemleri (ekleme, listeleme, güncelleme)
-- [ ] Sipariş oluşturma ve stoğun otomatik düşmesi
+- [x] Sipariş oluşturma ve stoğun otomatik düşmesi
 - [ ] Depo personeli için WPF masaüstü ekranı
 - [ ] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
 - [ ] Düşük stok raporu
@@ -65,6 +65,9 @@ Gerekenler: Visual Studio 2026 (ASP.NET ve web geliştirme paketi) ve SQL Server
 | `GET /api/bayiler/{id}` | Tek bayiyi getirir |
 | `POST /api/bayiler` | Bayi ekler |
 | `PUT /api/bayiler/{id}` | Bayi bilgilerini günceller |
+| `GET /api/siparisler` | Siparişleri listeler |
+| `GET /api/siparisler/{id}` | Tek siparişi getirir |
+| `POST /api/siparisler` | Sipariş oluşturur, stoğu düşürür; stok yetersizse reddeder |
 
 ## Geliştiren
 

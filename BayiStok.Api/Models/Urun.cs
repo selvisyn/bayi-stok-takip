@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 
 namespace BayiStok.Api.Models;
@@ -12,6 +13,8 @@ public class Urun
     [Precision(18, 2)]
     public decimal BirimFiyat { get; set; }
 
+    // İki sipariş aynı anda gelirse stoğun yanlış düşmesini önler.
+    [ConcurrencyCheck]
     public int StokMiktari { get; set; }
     public int KritikStok { get; set; }
 }

@@ -8,4 +8,7 @@ public class BayiStokDbContext(DbContextOptions<BayiStokDbContext> options) : Db
 {
     public DbSet<Urun> Urunler => Set<Urun>();
     public DbSet<Bayi> Bayiler => Set<Bayi>();
+    public DbSet<Siparis> Siparisler => Set<Siparis>();
+    public DbSet<SiparisKalemi> SiparisKalemleri => Set<SiparisKalemi>();
+    public DbSet<StokHareketi> StokHareketleri => Set<StokHareketi>();
 }
