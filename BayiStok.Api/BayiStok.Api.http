@@ -1,5 +1,36 @@
 @adres = https://localhost:7281
 
+### Bütün ürünleri listele
+GET {{adres}}/api/urunler
+
+### Tek ürün getir
+GET {{adres}}/api/urunler/1
+
+### Yeni ürün ekle
+POST {{adres}}/api/urunler
+Content-Type: application/json
+
+{
+  "stokKodu": "KAM-001",
+  "ad": "Web Kamerası",
+  "birimFiyat": 1250.00,
+  "kritikStok": 5
+}
+
+### Ürün güncelle
+PUT {{adres}}/api/urunler/1
+Content-Type: application/json
+
+{
+  "stokKodu": "KLV-001",
+  "ad": "Kablosuz Klavye",
+  "birimFiyat": 799.90,
+  "kritikStok": 10
+}
+
+### Bütün bayileri listele
+GET {{adres}}/api/bayiler
+
 ### Yeni bayi ekle
 POST {{adres}}/api/bayiler
 Content-Type: application/json
@@ -7,4 +38,15 @@ Content-Type: application/json
 {
   "bayiKodu": "BAYI-003",
   "unvan": "Yıldız Bilişim"
+}
+
+### Bayi güncelle
+PUT {{adres}}/api/bayiler/1
+Content-Type: application/json
+
+{
+  "bayiKodu": "BAYI-001",
+  "unvan": "Örnek Bilgisayar Ltd.",
+  "telefon": "0212 000 00 00",
+  "eposta": "bilgi@example.com"
 }
