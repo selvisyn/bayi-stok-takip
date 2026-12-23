@@ -2,7 +2,9 @@
 
 Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uygulaması. Amaç, bayi siparişlerini kaydetmek, sipariş verildikçe stoğu otomatik düşürmek ve siparişleri ERP sistemine aktarılabilecek biçimde sunmak.
 
-> **Durum: Geliştirme aşamasında.** Ürün, bayi ve sipariş API'leri hazır; sipariş verilince stok otomatik düşüyor. Siparişler ERP için CSV/JSON olarak dışa aktarılabiliyor. WPF masaüstü ekranının ilk sürümü eklendi.
+> **Durum: İlk sürüm tamamlandı.** Ürün, bayi ve sipariş API'leri çalışıyor; sipariş verilince stok otomatik düşüyor. Siparişler ERP için CSV/JSON olarak dışa aktarılabiliyor ve WPF masaüstü ekranından sipariş girilebiliyor.
+
+![Masaüstü ekranı: solda ürünler ve stoklar, sağda dört ürünlü bir sipariş sepeti](gorseller/masaustu-ekrani.png)
 
 ## Teknolojiler
 
@@ -21,7 +23,7 @@ Bayilerine ürün satan bir dağıtım firması için stok ve sipariş takip uyg
 - [x] Bayi işlemleri (ekleme, listeleme, güncelleme)
 - [x] Sipariş oluşturma ve stoğun otomatik düşmesi
 - [x] Depo personeli için WPF masaüstü ekranı (ürün listesi ve sipariş girişi)
-- [ ] Ekran görüntüleri
+- [x] Ekran görüntüsü
 - [x] Siparişlerin ERP için CSV/JSON olarak dışa aktarılması
 - [x] Stok girişi ve düşük stok raporu
 
